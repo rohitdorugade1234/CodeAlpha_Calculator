@@ -1,0 +1,274 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #1E293B, #0F172A);
+    background-color: #E8E3D5;
+    font-family: 'Roboto', sans-serif;
+    color: #e2e9df;
+    margin: 0;
+    transition: background 0.25s ease;
+}
+
+body.light-mode {
+    background: #E8E3D5;
+    color: #e2e9df;
+}
+
+body.light-mode .calculator,
+body.light-mode header,
+body.light-mode header h1,
+body.light-mode .theme-toggle {
+    color: #e2e9df;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.calculator {
+    background-color: #1C231C;
+    width: 350px;
+    max-width: 100%;
+    padding: 20px;
+    border: 2px solid #566453;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+header {
+    width: 100%;
+    background-color: #1C231C;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 0px;
+}
+
+header h1 i {
+    margin-right: 10px;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    background-color: #293329;
+    flex-basis: 40px;
+    font-family: inherit;
+}
+
+
+.display {
+    color: #e2e9df;
+    background-color: #202B21;
+    width: 100%;
+    height: 150px;
+    font-size: 20px;
+    padding: 20px;
+    gap: 8px;
+    border: 2px solid #465645;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    max-width: 100%;
+    line-height: 1.1;
+    overflow: hidden;
+}
+
+.display p {
+    font-size: 18px;
+    color: #BFCBBA;
+    margin: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.display output {
+    font-size: 48px;
+    font-weight: bold;
+    max-width: 100%;
+    white-space: nowrap;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+}
+
+.keypad-buttons {
+    background-color: transparent;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-radius: 20px;
+    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: #303B30;
+    color: #e2e9df;
+    height: 65px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid #4B5949;
+    border-radius: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-basis: calc((100% - 24px) / 4);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s ease-in-out,
+        transform 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color: #435243;
+}
+
+button:active {
+    background-color: #536653;
+    transform: scale(0.95);
+}
+
+.operator {
+    border: 2px solid #708D69;
+    background-color: #496447;
+}
+
+.operator:hover {
+    background-color: #506951;
+}
+
+.operator:active {
+    background-color: #637D60;
+}
+
+.clear {
+    border: 2px solid #87695B;
+    background-color: #59443B;
+}
+
+.clear:hover {
+    background-color: #70564A;
+}
+
+.clear:active {
+    background-color: #87695B;
+}
+
+.equal {
+    border: 2px solid #D1E8C8;
+    background-color: #B5D5A7;
+    color: #0F172A;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(181, 213, 167, 0.3);
+}
+
+.equal:hover {
+    background-color: #C7E5BA;
+}
+
+.equal:active {
+    background-color: #96BA87;
+}
+
+footer {
+    color: #e2e9df;
+}
+
+
+
+/* ----------------------------------------------------------- */
+
+/* Media Queries */
+
+@media (max-width: 480px) {
+    main {
+        padding: 16px;
+    }
+
+    .calculator {
+        width: 100%;
+        max-width: 350px;
+        padding: 16px;
+        border-radius: 24px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .display {
+        height: 130px;
+        padding: 16px;
+    }
+
+    .display p {
+        font-size: 16px;
+    }
+
+    .display output {
+        font-size: 40px;
+    }
+
+    button {
+        height: 60px;
+        font-size: 18px;
+        border-radius: 16px;
+    }
+
+    footer {
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    main {
+        padding: 10px;
+    }
+
+    .calculator {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
+    .display {
+        height: 110px;
+    }
+
+    .display output {
+        font-size: 36px;
+    }
+
+    button {
+        height: 52px;
+        font-size: 16px;
+        border-radius: 14px;
+    }
+}
